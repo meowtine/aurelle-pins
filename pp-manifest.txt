@@ -72,7 +72,7 @@ icons/icon-maskable-512.png 842470161f33226daa77aeb52a2322c33dcce0b7
 index.html ec5bc91d2c156898fc1d313a5d9acc0eb93a6172
 js/base.js cbb0c7ecf575fa3c5eaa80e013f02cc901fc2d8e
 js/core.js 18cdf70602d020670134cb5f376efc666c86e0d6
-js/data.js ef864bf768fcf523a62bbf7c5de8df30a9d0a13e
+js/data.js dc14e96f4f5cd843a939a98845c5dd0de6ffc397
 js/firebase-config.js 760705d69a7fe3e8c7319ce588f02eec21c3f048
 js/main.js d10fdd9710c068b21b39a04f654dc14ed2984abc
 js/sync.js f32b0d671cf08f214c921248327934c233efe1ae
@@ -80,7 +80,7 @@ js/views.js 39c5d49e7984e21b2b8028ee9779551bc0de9194
 js/views2.js dcdddb207464e63f1023bb8ca98a02b1564c8f44
 js/views3.js 8650ba2bba89558e9d666c444c2e3af9d3f348da
 manifest.webmanifest 27ac42e4fef96b8ad93e15bf82aa86f9a352f237
-styles.css bb876cfb428a7f648ba9815b5aedf445962f5a57
+styles.css 2add93e4e7ce240ebf0e80ca8cd1848f6078a268
 sw.js 3ed69d2b66735492f9dc87903cbdd1e6a8b7dfec
 vendor/firebase/firebase-app.js 9fe9399b1d073bd683b164b1da7f02ac74d361c2
 vendor/firebase/firebase-auth.js 1530bcc6b63d1b0473fa9cb1aaccf54658bd4e5d

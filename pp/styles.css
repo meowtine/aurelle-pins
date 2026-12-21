@@ -309,3 +309,6 @@ textarea.lined{background-image:linear-gradient(transparent 29px,var(--line) 30p
 .refblock .row{flex-wrap:nowrap}
 .notepage{background-image:linear-gradient(90deg,transparent 22px,rgba(217,119,63,.25) 22px,rgba(217,119,63,.25) 23px,transparent 23px)}
 .row>input[type=checkbox],.row input[type=checkbox]{flex:none;width:18px;height:18px}
+body.theme-night .hero{background:var(--paper2)}body.theme-night #sidebar,body.theme-night #bottomnav{background:var(--paper2);border-color:var(--line2)}
+body.theme-night .notepage,body.theme-night .psheet{background-color:var(--solid)}body.theme-night .btn.primary{color:#1d1b18}
+.row>select{min-width:110px}
