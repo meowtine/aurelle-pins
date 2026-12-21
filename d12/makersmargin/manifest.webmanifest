@@ -1,0 +1,16 @@
+{
+  "name": "Maker’s Margin · Handmade Pricing Calculator",
+  "short_name": "Maker’s Margin",
+  "description": "Pricing calculator for handmade sellers: materials, labor, fees and profit",
+  "start_url": "./#/home",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff6fb",
+  "theme_color": "#fff6fb",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

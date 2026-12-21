@@ -1,0 +1,49 @@
+/* Hireline — data, default state, demo */
+'use strict';
+const DEMO_MSG = "✨ You're exploring the demo with Sam's job search. Changes stay in this demo only.";
+const PALETTE = ['#7c6cff', '#3ec5ff', '#2fd39a', '#ffb547', '#ff6b8a', '#b18cff', '#5b8cff', '#ff8f5a', '#8a93a8', '#e86bd0'];
+const THEMES = [['midnight', 'Midnight', ['#0f1220', '#7c6cff', '#3ec5ff']], ['slate', 'Slate', ['#14181f', '#2fd39a', '#5b8cff']], ['cloud', 'Cloud (light)', ['#f4f6fb', '#5b5bf0', '#3ec5ff']], ['rose', 'Rosé (light)', ['#fbf4f6', '#e0507a', '#ffb547']], ['sand', 'Sand (light)', ['#f7f3ec', '#c2793a', '#3f8f7a']]];
+const STAGES = [['wish', 'Wishlist', '#8a93a8', '⭐'], ['applied', 'Applied', '#5b8cff', '📨'], ['screen', 'Screening', '#3ec5ff', '📞'], ['interview', 'Interviewing', '#7c6cff', '🎤'], ['offer', 'Offer', '#2fd39a', '🎉'], ['rejected', 'Rejected', '#ff6b8a', '✖️'], ['ghosted', 'No reply', '#6b7185', '👻'], ['withdrawn', 'Withdrawn', '#ffb547', '↩️']];
+const STG = Object.fromEntries(STAGES.map(s => [s[0], s]));
+const ACTIVE = ['applied', 'screen', 'interview', 'offer'];
+const SOURCES = ['LinkedIn', 'Indeed', 'Company site', 'Referral', 'Recruiter', 'Glassdoor', 'ZipRecruiter', 'Handshake', 'Wellfound', 'Networking event', 'Other'];
+const WORK = ['Remote', 'Hybrid', 'On-site'];
+const IV_TYPES = [['phone', 'Phone screen', '📞'], ['video', 'Video call', '💻'], ['onsite', 'On-site', '🏢'], ['tech', 'Technical / test', '🧩'], ['panel', 'Panel', '👥'], ['final', 'Final round', '🏁'], ['other', 'Other', '📅']];
+const IVM = Object.fromEntries(IV_TYPES.map(t => [t[0], t]));
+const TEMPLATES = [['followup', 'Follow-up after applying', 'Hi {contact},\n\nI applied for the {role} position at {company} on {applied} and wanted to share how excited I am about it. {why}\n\nI would love to talk about how I can help the team. Thank you for your time!\n\nBest,\n{me}'],
+  ['thanks', 'Thank-you after an interview', 'Hi {contact},\n\nThank you for speaking with me today about the {role} role. I enjoyed learning about {company} and the team.\n\nOur conversation made me even more excited about the position. Please let me know if I can share anything else.\n\nWarm regards,\n{me}'],
+  ['network', 'Networking / informational chat', 'Hi {contact},\n\nI’m exploring {role} roles and really admire the work {company} is doing. Would you be open to a 15-minute chat about your experience there?\n\nThanks so much,\n{me}'],
+  ['status', 'Checking on status', 'Hi {contact},\n\nI hope you’re well! I’m following up on my application for the {role} role at {company}. I’m still very interested and would love to hear about next steps.\n\nThank you,\n{me}'],
+  ['decline', 'Politely declining an offer', 'Hi {contact},\n\nThank you so much for the offer for the {role} position at {company}. After a lot of thought, I’ve decided to accept another opportunity. I truly appreciated getting to know the team.\n\nAll the best,\n{me}']];
+const STAR_Q = ['Tell me about yourself.', 'Tell me about a time you solved a hard problem.', 'Describe a conflict with a coworker and how you handled it.', 'Tell me about a time you failed.', 'Give an example of leading without authority.', 'Why do you want to work here?', 'What is your biggest strength?', 'Tell me about a time you had a tight deadline.'];
+
+function defaultState() {
+  return { v: 1, onboarded: false, created: Date.now(),
+    settings: { name: '', theme: 'midnight', sound: true, calm: false, bigText: false, lastBackup: 0, lastOpen: '', lastSync: 0, currency: 'USD', weekStart: 1, clock24: false, goal: 10, target: '', ghostDays: 30, followDays: 7 },
+    apps: [], ivs: [], contacts: [], offers: [], stories: [], resumes: [] };
+}
+const newApp = (x = {}) => ({ id: 'a' + uid(), co: '', role: '', url: '', loc: '', work: 'Remote', min: '', max: '', src: 'LinkedIn', stage: 'applied', d: today(), fu: '', resume: '', contact: '', notes: '', stars: 3, hist: [], color: PALETTE[Math.floor(Math.random() * PALETTE.length)], ...x });
+function seedDemo() {
+  S = defaultState(); S.onboarded = true; Object.assign(S.settings, { name: 'Sam', theme: 'midnight', goal: 10, target: 'Product Designer' });
+  S.resumes = [{ id: 'r1', n: 'Product Designer v3', notes: 'Leads with case studies' }, { id: 'r2', n: 'UX Researcher', notes: 'Research-heavy' }];
+  const A = [['Lumen Health', 'Senior Product Designer', 'offer', 34, 'Referral', 'Remote', 125, 145, 5], ['Northwind', 'Product Designer', 'interview', 21, 'LinkedIn', 'Hybrid', 110, 130, 4], ['Brightpath', 'UX Designer II', 'interview', 18, 'Company site', 'Remote', 105, 120, 4], ['Cobalt Bank', 'Product Designer', 'screen', 10, 'Recruiter', 'On-site', 115, 135, 3],
+    ['Tandem', 'Design Systems Designer', 'screen', 8, 'LinkedIn', 'Remote', 120, 140, 5], ['Pine & Co', 'UX/UI Designer', 'applied', 6, 'Indeed', 'Remote', 90, 110, 3], ['Orbit Labs', 'Product Designer', 'applied', 4, 'Wellfound', 'Remote', 100, 125, 4], ['Willow Retail', 'Senior UX Designer', 'applied', 3, 'LinkedIn', 'Hybrid', 120, 135, 3],
+    ['Meridian', 'Product Designer', 'applied', 2, 'Company site', 'Remote', 115, 130, 4], ['Atlas Travel', 'UX Designer', 'applied', 1, 'Indeed', 'On-site', 95, 105, 2], ['Kite Learning', 'Product Designer', 'applied', 0, 'Referral', 'Remote', 110, 125, 5], ['Stellar', 'UI Designer', 'rejected', 25, 'LinkedIn', 'Remote', 90, 100, 3],
+    ['Harbor Insurance', 'UX Designer', 'rejected', 29, 'Indeed', 'Hybrid', 95, 110, 2], ['Quartz', 'Product Designer', 'ghosted', 40, 'LinkedIn', 'Remote', 105, 120, 3], ['Nimbus', 'Senior Product Designer', 'ghosted', 37, 'Glassdoor', 'Remote', 130, 150, 4], ['Fable Games', 'UX Designer', 'withdrawn', 27, 'Referral', 'On-site', 100, 115, 2],
+    ['Evergreen', 'Product Designer', 'wish', 0, 'LinkedIn', 'Remote', 115, 135, 5], ['Polar Analytics', 'Design Lead', 'wish', 0, 'Company site', 'Hybrid', 140, 165, 4]];
+  const stOrd = ['applied', 'screen', 'interview', 'offer'];
+  A.forEach(([co, role, stage, ago, src, work, mn, mx, stars], i) => { const d = shiftD(-ago); const hist = [];
+    if (stage !== 'wish') { hist.push({ s: 'applied', d }); const reach = stOrd.indexOf(stage); for (let k = 1; k <= reach; k++) hist.push({ s: stOrd[k], d: shiftD(-ago + k * 5) }); if (['rejected', 'ghosted', 'withdrawn'].includes(stage)) { if (i % 2) hist.push({ s: 'screen', d: shiftD(-ago + 6) }); hist.push({ s: stage, d: shiftD(-ago + 12) }); } }
+    S.apps.push(newApp({ co, role, stage, d: stage === 'wish' ? '' : d, src, work, min: mn * 1000, max: mx * 1000, stars, hist, loc: work === 'Remote' ? 'Remote · US' : ['Austin, TX', 'Chicago, IL', 'Denver, CO'][i % 3], resume: 'r1', fu: stage === 'applied' && ago >= 3 ? shiftD(3 - ago) : '', url: 'https://example.com/jobs/' + (i + 1), color: PALETTE[i % PALETTE.length], notes: i === 1 ? 'Team is rebuilding their design system. Ask about research budget.' : '' })); });
+  const id = co => S.apps.find(a => a.co === co).id;
+  S.ivs = [{ id: 'i' + uid(), app: id('Northwind'), d: shiftD(2), t: '10:00', type: 'panel', with: 'Priya (Design Manager), Leo (PM)', prep: 'Walk through the onboarding redesign case study. 3 questions ready.', qs: 'How do designers and PMs share decisions?\nWhat does success look like in 90 days?', ty: false },
+    { id: 'i' + uid(), app: id('Brightpath'), d: shiftD(4), t: '14:30', type: 'tech', with: 'Marco', prep: '1-hour whiteboard challenge.', qs: '', ty: false }, { id: 'i' + uid(), app: id('Cobalt Bank'), d: shiftD(1), t: '09:00', type: 'phone', with: 'Recruiter: Jen', prep: 'Salary range 115-135.', qs: '', ty: false },
+    { id: 'i' + uid(), app: id('Tandem'), d: shiftD(6), t: '11:00', type: 'video', with: 'Ana (Head of Design)', prep: '', qs: '', ty: false }, { id: 'i' + uid(), app: id('Northwind'), d: shiftD(-6), t: '13:00', type: 'video', with: 'Priya', prep: '', qs: '', ty: true, notes: 'Went great. Talked about accessibility.' },
+    { id: 'i' + uid(), app: id('Lumen Health'), d: shiftD(-12), t: '10:00', type: 'final', with: 'VP Product', prep: '', qs: '', ty: true }];
+  S.contacts = [{ id: 'c' + uid(), n: 'Priya Shah', co: 'Northwind', role: 'Design Manager', how: 'Interviewer', last: shiftD(-6), fu: shiftD(1), url: '', notes: 'Loves accessibility talk.' }, { id: 'c' + uid(), n: 'Diego Ramos', co: 'Lumen Health', role: 'Senior Designer', how: 'Former coworker', last: shiftD(-40), fu: '', url: '', notes: 'Referred me!' },
+    { id: 'c' + uid(), n: 'Jen Walsh', co: 'Cobalt Bank', role: 'Recruiter', how: 'Reached out on LinkedIn', last: shiftD(-3), fu: shiftD(1), url: '', notes: '' }, { id: 'c' + uid(), n: 'Mina Cho', co: 'Evergreen', role: 'Product Designer', how: 'Design meetup', last: shiftD(-14), fu: shiftD(-1), url: '', notes: 'Ask about the open role.' }];
+  S.offers = [{ id: 'o' + uid(), app: id('Lumen Health'), base: 138000, bonus: 10, equity: 8000, pto: 25, k401: 4, benefits: 4, commute: 0, remote: 'Remote', deadline: shiftD(5), notes: 'Can ask for 145k.' }, { id: 'o' + uid(), app: '', name: 'Current job', base: 112000, bonus: 5, equity: 0, pto: 15, k401: 3, benefits: 3, commute: 35, remote: 'On-site', deadline: '', notes: '' }];
+  S.stories = [{ id: 's' + uid(), q: 'Tell me about a time you solved a hard problem.', s: 'Checkout drop-off was 38% on mobile.', t: 'Find the cause and fix it in one sprint.', a: 'Ran 6 quick usability tests, found the address form broke autofill, redesigned it with the dev team.', r: 'Drop-off fell to 24%. +$1.2M yearly revenue.', tags: 'impact, research' },
+    { id: 's' + uid(), q: 'Describe a conflict with a coworker and how you handled it.', s: 'PM wanted to ship without accessibility fixes.', t: 'Keep the launch date and meet WCAG AA.', a: 'Sized the fixes, offered a phased plan, paired with an engineer for 2 days.', r: 'Shipped on time; 0 accessibility bugs reported.', tags: 'collaboration' }];
+}
+function shiftD(n) { return ymd(addDays(new Date(), n)); }
