@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Little Stockroom · Inventory Tracker for Handmade Sellers</title>
+<meta name="description" content="Little Stockroom: inventory tracker for makers and small shops. Products with photos, SKUs and variants, orders with profit after Etsy/Shopify fees, recipes and batches, reorder helper, purchase orders, barcode and QR labels with phone scanning, craft fair quick sale, reports and sales tax. Syncs across devices.">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Nunito+Sans:wght@400;600;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar"></aside>
+  <main id="main"><div id="view"></div></main>
+  <nav id="bottomnav"></nav>
+</div>
+<div id="modal-root"></div>
+<div id="toast"></div>
+<script src="vendor/lib/qrcode.js"></script>
+<script src="vendor/lib/jsQR.js"></script>
+<script src="vendor/lib/JsBarcode.all.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/views.js"></script>
+<script src="js/views2.js"></script>
+<script src="js/views3.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/main.js"></script>
+<script src="js/review.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pastel Year 2027 · Digital Planner</title>
+<meta name="description" content="Pastel Year 2027 — a dated, ADHD-friendly digital planner web app. Works offline on phone, tablet and computer.">
+<meta name="theme-color" content="#fbf7ef">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar"></aside>
+  <main id="main"><div id="view"></div></main>
+  <nav id="bottomnav"></nav>
+</div>
+<div id="modal-root"></div>
+<div id="toast"></div>
+<script src="js/core.js"></script>
+<script src="js/ink.js"></script>
+<script src="js/views-plan.js"></script>
+<script src="js/views-life.js"></script>
+<script src="js/views-more.js"></script>
+<script src="js/printcal.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/main.js"></script>
+<script src="js/review.js" defer></script>
+</body>
+</html>
